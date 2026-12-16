@@ -130,3 +130,5 @@ node tests/run_tests.mjs      # 220 项断言，退出码 0 = PASS
 | `~/.dsh/turn-usage-holidays.json` | 写 | `{"2027-02-06":"春节"}`；法定放假日，DeepSeek 峰谷不看调休 |
 
 另外两条只读数据线：`~/.dsh/turn-usage.json`（开关）与 `~/.dsh/turn-usage-ledger.jsonl`（每轮一行 `{s,t,ts,model,in,out,hit,w}`，跨重启累积）。
+
+## 更新记录  - **0.1.1**（2026-12-16）：适配 DSH 0.3.0。修复 `dsh.client.inject` 里已不存在的 `@deepseek-ai/dsh-client-runtime`；新版节点 `usage` 不再带 `routes`，模型名取不到时改为按「节点模型 → 配置模型 → 内置默认 `deepseek-flash`」的候选链计价。

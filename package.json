@@ -1,6 +1,6 @@
 {
   "name": "dsh-turn-usage",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DSH Web 插件：按轮显示花费（¥），输入框上方常驻 本轮 / 今日 / 会话 合计；自带 Host 半边，从会话事件与账本预算长会话，并可选统计原生 DeepSeek 搜索费用。",
   "type": "module",
   "main": "./lib/index.js",
@@ -53,7 +53,6 @@
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-client-runtime",
         "@deepseek-ai/dsh-client-ui-conversation",
         "@deepseek-ai/dsh-client-ui-slots"
       ]
