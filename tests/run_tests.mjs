@@ -693,6 +693,15 @@ pure.CONF.search = true
 pure.SEARCH.calls = []
 pure.resetState()
 
+// ── DSH 0.4：ChatSnapshot.legacy 没了 → nodes: ChatNodeStore ─────────────
+const snap04 = { order: ['a','b'], nodes: { values: () => nodesWithUsage } }
+ok('0.4 snapshot（nodes.values）能取到节点', pure.nodesFromChat(snap04) === nodesWithUsage)
+ok('同一 snapshot 返回同一数组（稳定引用）', pure.nodesFromChat(snap04) === pure.nodesFromChat(snap04))
+eq('旧 shape（legacy.nodes）仍可读', pure.nodesFromChat({ legacy: { nodes: nodesWithUsage } }), nodesWithUsage)
+eq('两者都没有 → null', pure.nodesFromChat({}), null)
+eq('2026-11-18 12:00 后搜索不再收 ¥0.005', pure.searchCostOf({ ts: pure.bjToMs('2026-11-19 10:00'), model: 'deepseek-v4-flash', usage: { inputTokens: 1000 } }).fee, 0)
+eq('2026-11-18 12:00 前仍收', pure.searchCostOf({ ts: pure.bjToMs('2026-11-18 10:00'), model: 'deepseek-v4-flash', usage: { inputTokens: 1000 } }).fee, 0.005)
+
 // ── 结论 ────────────────────────────────────────────────────────────────
 const total = pass + fails.length
 console.log(`${fails.length === 0 ? 'PASS' : 'FAIL'} · ${pass}/${total} checks`)

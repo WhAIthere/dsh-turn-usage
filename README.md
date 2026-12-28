@@ -131,4 +131,5 @@ node tests/run_tests.mjs      # 220 项断言，退出码 0 = PASS
 
 另外两条只读数据线：`~/.dsh/turn-usage.json`（开关）与 `~/.dsh/turn-usage-ledger.jsonl`（每轮一行 `{s,t,ts,model,in,out,hit,w}`，跨重启累积）。
 
-## 更新记录  - **0.1.1**（2026-12-16）：适配 DSH 0.3.0。修复 `dsh.client.inject` 里已不存在的 `@deepseek-ai/dsh-client-runtime`；新版节点 `usage` 不再带 `routes`，模型名取不到时改为按「节点模型 → 配置模型 → 内置默认 `deepseek-flash`」的候选链计价。
+## 更新记录  - **0.1.2**（2026-12-28）：适配 DSH 0.4.0（`ChatSnapshot.legacy` 移除 → 改用 `snapshot.nodes.values()`）；搜索费按官方 2026-11-18 12:00 取消调整（之后 0 元，之前 ¥0.005/次）。
+- **0.1.1**（2026-12-16）：适配 DSH 0.3.0。修复 `dsh.client.inject` 里已不存在的 `@deepseek-ai/dsh-client-runtime`；新版节点 `usage` 不再带 `routes`，模型名取不到时改为按「节点模型 → 配置模型 → 内置默认 `deepseek-flash`」的候选链计价。
