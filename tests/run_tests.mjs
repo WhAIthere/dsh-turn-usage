@@ -360,6 +360,18 @@ eq('通栏第 1 段 = 本轮', dockEl && dockEl.children[0].children[0], '本轮
 eq('通栏第 3 段 = 今日', dockEl && dockEl.children[2].children[0], '今日 0.0000 ¥')
 eq('通栏第 5 段 = 会话', dockEl && dockEl.children[4].children[0], '会话 18.1532 ¥')
 eq('宽度收成内容宽（底衬只包文字）', dockEl && dockEl.props.style.width, 'fit-content')
+// Host 侧本轮：即使比本地旧值小也要采用（否则当前轮从很小涨起时会被上一轮/旧缓存一直盖住）
+const savedTotals = { sessionCny: pure.TOTALS.sessionCny, todayCny: pure.TOTALS.todayCny, currentCny: pure.TOTALS.currentCny, currentTurn: pure.TOTALS.currentTurn, session: pure.TOTALS.session, sessionSum: pure.TOTALS.sessionSum, todaySum: pure.TOTALS.todaySum, currentSum: pure.TOTALS.currentSum }
+pure.TOTALS.session = 'sd1'
+pure.TOTALS.currentTurn = 2
+pure.TOTALS.currentCny = 0.01
+pure.TOTALS.currentSum = null
+const dockHostCur = dockReg.Comp(dockProps('sd1', nodesWithUsage, usageProj(2, 1, b1)))
+eq('Host 本轮低于本地时仍采用 Host（不取 max）', dockHostCur && dockHostCur.children[0].children[0], '本轮 0.0100 ¥')
+pure.TOTALS.session = 'other-session'
+const dockOther = dockReg.Comp(dockProps('sd1', nodesWithUsage, usageProj(2, 1, b1)))
+eq('Host 数据属于别的会话时不采用', dockOther && dockOther.children[0].children[0], '本轮 18.1500 ¥')
+Object.assign(pure.TOTALS, savedTotals)
 ok('靠 margin auto 居中（不挤右侧小鲸鱼）', dockEl !== null && String(dockEl.props.style.margin).indexOf('auto') !== -1)
 ok('有半透明底衬 + 描边',
   dockEl !== null && String(dockEl.props.style.background).indexOf('var(--dsw-alias-interactive-bg-hover') === 0 &&
